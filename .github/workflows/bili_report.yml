@@ -1,4 +1,4 @@
-name: B站违规动态自动巡检举报
+name: B报
 
 on:
   schedule:
