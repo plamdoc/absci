@@ -46,10 +46,17 @@ def extract_dynamic_text(item: dict) -> str:
                 elif isinstance(v, (dict, list)):
                     walk(v)
 
-    dyn = item.get("modules", {}).get("module_dynamic")
+    if not isinstance(item, dict):
+        return ""
+
+    modules = item.get("modules") or {}
+    dyn = modules.get("module_dynamic")
     if dyn:
         walk(dyn)
-    orig_dyn = item.get("orig", {}).get("modules", {}).get("module_dynamic")
+
+    orig = item.get("orig") or {}
+    orig_modules = orig.get("modules") or {}
+    orig_dyn = orig_modules.get("module_dynamic")
     if orig_dyn:
         walk(orig_dyn)
 
@@ -86,12 +93,12 @@ def main():
 
         try:
             resp = session.get(url, timeout=15)
-            data = resp.json()
+            data = resp.json() or {}
             if data.get("code") != 0:
                 print(f"❌ 获取动态失败({data.get('code')}): {data.get('message')}")
                 continue
 
-            items = data.get("data", {}).get("items") or []
+            items = (data.get("data") or {}).get("items") or []
             if not items:
                 print(f"UID {uid} 暂无公开动态")
                 continue
@@ -120,7 +127,7 @@ def main():
                             "csrf": csrf,
                         }
                         r_resp = session.post(report_url, data=payload, timeout=15)
-                        r_json = r_resp.json()
+                        r_json = r_resp.json() or {}
                         code = r_json.get("code")
                         if code == 0:
                             print(f"✅ 举报成功 (动态 {dyn_id})")
