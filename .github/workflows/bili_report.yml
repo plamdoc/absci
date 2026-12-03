@@ -2,8 +2,7 @@ name: B报
 
 on:
   schedule:
-    # 每 15 分钟执行一次（GitHub Actions 定时任务建议 >=10 分钟）
-    - cron: '*/15 * * * *'
+  
   workflow_dispatch: # 允许在网页端手动点击运行测试
 
 jobs:
