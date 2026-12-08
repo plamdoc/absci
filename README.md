@@ -1,4 +1,4 @@
-# 科研通自动签到脚本
+# kyt自动签到脚本
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/daitcl/ablesciSign)
 ![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/daitcl/ablesciSign/ablesciSign.yml)
