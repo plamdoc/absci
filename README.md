@@ -1,9 +1,9 @@
 # kyt自动签到脚本
 
-![GitHub last commit](https://img.shields.io/github/last-commit/daitcl/ablesciSign)
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/daitcl/ablesciSign/ablesciSign.yml)
+![GitHub last commit](https://img.shields.io/github/last-commit/daitcl/kytSign)
+![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/daitcl/kytSign/kytSign.yml)
 
-这是一个用于科研通(AbleSci)网站的自动签到脚本，支持青龙面板和GitHub Actions双平台运行。每日北京时间7点40,21点40，两个时间点自动签到。
+这是一个用于kyt(kyt)网站的自动签到脚本，支持青龙面板和GitHub Actions双平台运行。每日北京时间7点40,21点40，两个时间点自动签到。
 
 ## 目录
 1. [功能特点](#1-功能特点)
@@ -39,7 +39,7 @@
 
 ## 1. 功能特点
 
-- 自动登录科研通网站
+- 自动登录kyt网站
 - 每日自动签到获取积分
 - 支持多账号批量签到
 - 显示用户信息（用户名、积分、签到天数）
@@ -56,11 +56,11 @@
 1. 进入青龙面板 → 订阅管理
 2. 点击"新建订阅"
 3. 填写以下信息：
-   - 名称：`科研通签到`
+   - 名称：`kyt签到`
    - 类型：`公开仓库`
-   - 链接：`https://github.com/daitcl/ablesciSign.git`
+   - 链接：`https://github.com/daitcl/kytSign.git`
    - 定时规则：`40 7,21 * * *`
-   - 白名单：`ablesci.py|sendNotify.py`
+   - 白名单：`kyt.py|sendNotify.py`
 4. 点击"确定"保存
 
 #### 2.1.2 添加环境变量
@@ -68,7 +68,7 @@
 2. 点击"新建变量"
 3. 添加以下变量：
    - **必需变量**：
-     - 名称：`ABLESCI_ACCOUNTS`，值：您的科研通账号列表（格式：邮箱:密码，多个账号用换行或分号分隔）
+     - 名称：`kyt_ACCOUNTS`，值：您的kyt账号列表（格式：邮箱:密码，多个账号用换行或分号分隔）
    - 通知服务变量（可选）：
      - 名称：`SCKEY`，值：您的Server酱SCKEY
      - 名称：`XZKEY`，值：您的息知XZKEY
@@ -90,7 +90,7 @@ user3@example.com:password3
 ### 2.2 GitHub Actions 部署
 
 #### 2.2.1 Fork 仓库
-1. 访问项目页面：https://github.com/daitcl/ablesciSign
+1. 访问项目页面：https://github.com/daitcl/kytSign
 2. 点击右上角的 "Fork" 按钮创建您自己的副本
 
 ![Fork仓库](./img/image-20240926213440393.png)
@@ -101,7 +101,7 @@ user3@example.com:password3
 2. 点击 "New repository secret"
 3. 添加以下Secrets：
    - **必需Secrets**：
-     - Name: `ABLESCI_ACCOUNTS`，Value: 您的科研通账号列表（格式：邮箱:密码，多个账号用换行或分号分隔）
+     - Name: `kyt_ACCOUNTS`，Value: 您的kyt账号列表（格式：邮箱:密码，多个账号用换行或分号分隔）
    - 通知服务Secrets（可选）：
      - Name: `SCKEY`，Value: 您的Server酱SCKEY
      - Name: `XZKEY`，Value: 您的息知XZKEY
@@ -123,7 +123,7 @@ user3@example.com:password3
 
 #### 2.2.3 启用工作流
 1. 在您的仓库页面，点击 "Actions"
-2. 在左侧选择 "AbleSci Auto Sign" 工作流
+2. 在左侧选择 "kyt Auto Sign" 工作流
 3. 点击 "Enable workflow" 启用工作流
 
 ![启用工作流](./img/image-20240926213738452.png)
@@ -132,12 +132,12 @@ user3@example.com:password3
 ### 2.3 手动运行
 
 #### 2.3.1 青龙面板
-- 在定时任务列表中找到 "科研通签到" 任务
+- 在定时任务列表中找到 "kyt签到" 任务
 - 点击右侧的运行按钮即可手动执行
 
 #### 2.3.2 GitHub Actions
 1. 在您的仓库页面，点击 "Actions"
-2. 选择 "AbleSci Auto Sign" 工作流
+2. 选择 "kyt Auto Sign" 工作流
 3. 点击 "Run workflow" 手动执行
 
 ![手动运行](./img/image-20240926214721811.png)
@@ -191,7 +191,7 @@ user3@example.com:password3
 ### 5.1 为什么签到失败？
 - 请检查您的账号密码是否正确
 - 确保网络连接正常
-- 检查科研通网站是否有更新
+- 检查kyt网站是否有更新
 
 ### 5.2 如何接收通知？
 - **GitHub Actions**：
@@ -204,15 +204,15 @@ user3@example.com:password3
 
 ### 5.3 如何修改执行时间？
 - 青龙面板：在定时任务中修改 cron 表达式
-- GitHub Actions：在 `.github/workflows/ablesciSign.yml` 中修改 cron 表达式
+- GitHub Actions：在 `.github/workflows/kytSign.yml` 中修改 cron 表达式
 
 ### 5.4 可以配置多个账号吗？
 是的，脚本支持多账号批量签到：
 1. **青龙面板**：
-   - 设置 `ABLESCI_ACCOUNTS` 环境变量
+   - 设置 `kyt_ACCOUNTS` 环境变量
    - 格式：`邮箱1:密码1[换行]邮箱2:密码2`
 2. **GitHub Actions**：
-   - 设置 `ABLESCI_ACCOUNTS` Secret
+   - 设置 `kyt_ACCOUNTS` Secret
    - 格式：`邮箱1:密码1[换行]邮箱2:密码2`
 3. 脚本会自动处理所有账号并发送汇总通知
 
